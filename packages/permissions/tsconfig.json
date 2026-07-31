@@ -1,0 +1,4 @@
+{
+  "extends": "@sync-platform/tsconfig/base.json",
+  "include": ["src"]
+}

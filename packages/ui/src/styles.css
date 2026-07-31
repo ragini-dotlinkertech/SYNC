@@ -1,0 +1,12 @@
+/*
+ * @sync-platform/ui shared stylesheet.
+ *
+ * Consuming apps import this (or their own stylesheet importing the same
+ * pieces) before/after setting app-specific font tokens. Tailwind's `source`
+ * scanning must still point at each app's own `src`, so apps keep their own
+ * `@import "tailwindcss" source(...)` — this file only supplies the shared
+ * design tokens and utility layer used by @sync-platform/ui components.
+ */
+
+@import "tw-animate-css";
+@import "@sync-platform/theme/tokens.css";

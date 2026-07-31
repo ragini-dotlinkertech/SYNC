@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "css": "src/styles.css",
+    "baseColor": "slate",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "rtl": false,
+  "aliases": {
+    "components": "@sync-platform/ui/src/primitives",
+    "utils": "@sync-platform/ui/src/lib/utils",
+    "ui": "@sync-platform/ui/src/primitives",
+    "lib": "@sync-platform/ui/src/lib",
+    "hooks": "@sync-platform/ui/src/hooks"
+  },
+  "registries": {}
+}

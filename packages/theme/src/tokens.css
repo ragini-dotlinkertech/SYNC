@@ -1,0 +1,268 @@
+/*
+ * Synk Health — shared design tokens.
+ *
+ * Rebranding contract: change ONLY the tokens in the "BRAND" block below
+ * (--brand-*, --radius) and every consuming app re-themes. Components must
+ * never hardcode colors — always go through the semantic --color-* tokens.
+ * The same goes for the type-scale utilities below (page-title, section-title,
+ * card-title, caption) — edit them here, not per-component font-size overrides.
+ *
+ * Each app's own stylesheet is responsible for `@import "tailwindcss"` and
+ * sets --font-sans (and, optionally, --font-display) AFTER importing this
+ * file, overriding the system-font fallback below — this is the one token
+ * intentionally left per-app, since each portal has its own brand typeface.
+ *
+ * Spacing and breakpoints are NOT redeclared here: both apps use Tailwind's
+ * default `--spacing` and `--breakpoint-*` scale unmodified, so that scale
+ * already is the single shared source. JS code that needs those values
+ * (e.g. matchMedia hooks) should import `breakpoints`/`spacingUnit` from
+ * @sync-platform/theme rather than hardcoding pixel values.
+ */
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-foreground: var(--accent-brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-card:
+    0 1px 2px -1px oklch(0.25 0.02 197 / 0.06), 0 1px 3px 0 oklch(0.25 0.02 197 / 0.04);
+  --shadow-elevated: 0 12px 32px -16px oklch(0.25 0.02 197 / 0.22);
+
+  --animate-rise: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* ---- BRAND (single source of truth) ---- */
+  --brand: oklch(0.446 0.069 197.4); /* #0B6F72 */
+  --brand-light: oklch(0.744 0.096 213.3); /* #49BDD2 */
+  --brand-ink: oklch(0.267 0.026 197.1); /* #122829 */
+
+  --background: oklch(0.982 0.001 197); /* ~#FAFAFA */
+  --foreground: var(--brand-ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--brand-ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--brand-ink);
+
+  --primary: var(--brand);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.965 0.016 197);
+  --accent-brand: var(--brand-light);
+  --accent-brand-foreground: var(--brand-ink);
+
+  --secondary: oklch(0.972 0.003 197);
+  --secondary-foreground: var(--brand-ink);
+  --muted: oklch(0.972 0.003 197);
+  --muted-foreground: oklch(0.56 0.012 197); /* ~#6B7280 */
+  --accent: oklch(0.966 0.009 197);
+  --accent-foreground: var(--brand);
+
+  --destructive: oklch(0.577 0.222 25.9);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.62 0.13 158);
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.76 0.14 75);
+  --warning-foreground: oklch(0.26 0.03 75);
+  --info: var(--brand-light);
+  --info-foreground: var(--brand-ink);
+
+  --border: oklch(0.939 0.003 197); /* ~#EAEAEA — near-invisible hairline */
+  --input: oklch(0.932 0.004 197);
+  --ring: var(--brand);
+
+  --chart-1: var(--brand);
+  --chart-2: var(--brand-light);
+  --chart-3: oklch(0.6 0.09 240);
+  --chart-4: oklch(0.76 0.14 75);
+  --chart-5: oklch(0.62 0.13 158);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: var(--brand-ink);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.968 0.009 197);
+  --sidebar-accent-foreground: var(--brand);
+  --sidebar-border: oklch(0.945 0.003 197);
+  --sidebar-ring: var(--brand);
+}
+
+.dark {
+  --background: oklch(0.208 0.021 197);
+  --foreground: oklch(0.97 0.005 197);
+  --card: oklch(0.245 0.023 197);
+  --card-foreground: oklch(0.97 0.005 197);
+  --popover: oklch(0.245 0.023 197);
+  --popover-foreground: oklch(0.97 0.005 197);
+
+  --primary: var(--brand-light);
+  --primary-foreground: oklch(0.2 0.02 197);
+  --primary-soft: oklch(0.3 0.03 197);
+  --accent-brand: var(--brand-light);
+  --accent-brand-foreground: oklch(0.2 0.02 197);
+
+  --secondary: oklch(0.29 0.022 197);
+  --secondary-foreground: oklch(0.97 0.005 197);
+  --muted: oklch(0.29 0.022 197);
+  --muted-foreground: oklch(0.72 0.015 197);
+  --accent: oklch(0.31 0.028 197);
+  --accent-foreground: oklch(0.97 0.005 197);
+
+  --destructive: oklch(0.68 0.18 25.9);
+  --destructive-foreground: oklch(0.16 0.02 25);
+  --success: oklch(0.72 0.13 158);
+  --success-foreground: oklch(0.18 0.03 158);
+  --warning: oklch(0.82 0.13 75);
+  --warning-foreground: oklch(0.22 0.03 75);
+  --info: var(--brand-light);
+  --info-foreground: oklch(0.2 0.02 197);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: var(--brand-light);
+
+  --sidebar: oklch(0.228 0.022 197);
+  --sidebar-foreground: oklch(0.97 0.005 197);
+  --sidebar-primary: var(--brand-light);
+  --sidebar-primary-foreground: oklch(0.2 0.02 197);
+  --sidebar-accent: oklch(0.3 0.028 197);
+  --sidebar-accent-foreground: oklch(0.97 0.005 197);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: var(--brand-light);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Cards should almost disappear: hairline border + whisper-soft shadow. */
+@utility surface {
+  background-color: var(--color-card);
+  border: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+/* Page-level heading scale (28–34px), the largest tier — one per page. */
+@utility page-title {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+
+  @media (min-width: 640px) {
+    font-size: 34px;
+  }
+}
+
+/* Section heading scale (20–22px) used across module pages. */
+@utility section-title {
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Card / panel titles (15–16px medium). */
+@utility card-title {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Captions and meta text (12–13px medium). */
+@utility caption {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
+}
+
+/* Keeps an element scrollable while hiding the browser scrollbar chrome. */
+@utility scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

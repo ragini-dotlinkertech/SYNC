@@ -1,0 +1,40 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@source "../../../packages/ui/src";
+
+@custom-variant dark (&:is(.dark *));
+
+@import "@sync-platform/ui/styles.css";
+
+/*
+ * Synk Health Admin — app-specific overrides.
+ *
+ * Shared color/radius/shadow tokens live in @sync-platform/theme (imported
+ * above via @sync-platform/ui/styles.css). Only this app's font choice and
+ * base typography live here.
+ */
+
+@theme inline {
+  --font-sans:
+    "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.022em;
+  }
+}

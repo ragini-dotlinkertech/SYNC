@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Lexend:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "@sync-platform/ui/styles.css";
+
+@source "../../../packages/ui/src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Lexend", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Synk Health brand scale — teal (#0B6F72) to cyan (#49BDD2), sharing the
+     admin portal's palette so both apps read as one product family. */
+  --color-brand-50: #eefbfb;
+  --color-brand-100: #d2f3f4;
+  --color-brand-200: #a7e7ea;
+  --color-brand-300: #71d3d9;
+  --color-brand-400: #49bdd2;
+  --color-brand-500: #269cb1;
+  --color-brand-600: #147c8c;
+  --color-brand-700: #0b6f72;
+  --color-brand-800: #0a5457;
+  --color-brand-900: #0d3f41;
+  --color-brand-950: #122829;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Theme-aware tokens for Recharts (SVG attrs can't use Tailwind's dark: variant). */
+:root {
+  --chart-grid: #e4e4e7;
+  --chart-tick: #71717a;
+  --chart-tooltip-bg: #ffffff;
+  --chart-tooltip-border: #e4e4e7;
+  --chart-tooltip-text: #18181b;
+}
+
+.dark {
+  --chart-grid: #3f3f46;
+  --chart-tick: #a1a1aa;
+  --chart-tooltip-bg: #18181b;
+  --chart-tooltip-border: #3f3f46;
+  --chart-tooltip-text: #f4f4f5;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
