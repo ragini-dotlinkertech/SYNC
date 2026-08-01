@@ -35,11 +35,18 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
   if (command === "build") {
     const { nitro } = await import("nitro/vite");
     // Vercel sets VERCEL=1 during its build; fall back to Cloudflare Pages otherwise.
-    const preset = process.env.VERCEL ? "vercel" : "cloudflare-module";
+    // NITRO_PRESET lets local tooling (e.g. `vite preview`, which can't run the
+    // cloudflare-module output directly) request a plain Node server build instead.
+    const preset = process.env.VERCEL ? "vercel" : process.env.NITRO_PRESET || "cloudflare-module";
     plugins.push(nitro({ preset }));
   }
 
   return {
+    // Drives import.meta.env.BASE_URL (used by SidebarNav.tsx/__root.tsx for
+    // basepath-aware asset URLs) — the tanstackStart plugin's own
+    // `client.base` option above does NOT set this; only Vite's top-level
+    // `base` does.
+    base: "/admin/",
     define: envDefine,
     resolve: {
       alias: { "@": `${process.cwd()}/src` },
