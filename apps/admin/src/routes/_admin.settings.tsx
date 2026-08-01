@@ -13,12 +13,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@sync-platform/ui";
 import { Avatar, AvatarFallback } from "@sync-platform/ui";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@sync-platform/ui";
 import { initials } from "@/utils/format";
-import {
-  PLATFORM_ROLES,
-  PLATFORM_ROLE_LABELS,
-  APP_ACCESS,
-  type PlatformRole,
-} from "@sync-platform/permissions";
+import { PLATFORM_ROLES, PLATFORM_ROLE_LABELS, APP_ACCESS } from "@sync-platform/config";
+import type { PlatformRole } from "@sync-platform/types";
 import { useAuthStore } from "@/store/auth";
 
 const ADMIN_PORTAL_ROLES = PLATFORM_ROLES.filter((role) => APP_ACCESS[role].includes("admin"));

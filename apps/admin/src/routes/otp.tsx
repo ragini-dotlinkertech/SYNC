@@ -21,13 +21,18 @@ export const Route = createFileRoute("/otp")({
 function OtpPage() {
   const navigate = useNavigate();
   const verifyOtp = useAuthStore((s) => s.verifyOtp);
+  const error = useAuthStore((s) => s.error);
   const [code, setCode] = useState("");
   const [pending, setPending] = useState(false);
 
   const verify = async () => {
     setPending(true);
-    await verifyOtp(code);
+    const success = await verifyOtp(code);
     setPending(false);
+    if (!success) {
+      toast.error("Invalid verification code.");
+      return;
+    }
     toast.success("Verified", { description: "Welcome back to Synk Health." });
     navigate({ to: "/home" });
   };
@@ -59,6 +64,8 @@ function OtpPage() {
             <InputOTPSlot index={5} />
           </InputOTPGroup>
         </InputOTP>
+        {error ? <p className="text-sm text-destructive">{error}</p> : null}
+        <p className="text-xs text-muted-foreground">Demo OTP: 123456</p>
 
         <Button className="w-full" onClick={verify} disabled={code.length < 6 || pending}>
           Verify and continue

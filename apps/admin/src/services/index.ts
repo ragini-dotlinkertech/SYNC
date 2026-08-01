@@ -5,14 +5,22 @@
 import {
   activityFeed,
   auditLogs,
+  collectionCentres,
   diagnosticPackages,
+  disputes,
+  integrations,
   labPartners,
+  labTests,
   memberGrowthSeries,
   members,
+  notifications,
   orderStatusSeries,
   orders,
   payments,
+  payouts,
+  refundRequests,
   revenueSeries,
+  staffUsers,
   subscriptions,
   systemHealth,
   tickets,
@@ -72,4 +80,36 @@ export const dashboardService = {
   memberGrowth: () => resolve(memberGrowthSeries),
   orderStatus: () => resolve(orderStatusSeries),
   systemHealth: () => resolve(systemHealth),
+};
+
+export const refundService = {
+  list: () => resolve(refundRequests),
+};
+
+export const payoutService = {
+  list: () => resolve(payouts),
+};
+
+export const testService = {
+  list: () => resolve(labTests),
+};
+
+export const collectionCentreService = {
+  list: () => resolve(collectionCentres),
+};
+
+export const disputeService = {
+  list: () => resolve(disputes),
+};
+
+export const notificationService = {
+  list: () => resolve(notifications),
+};
+
+export const staffService = {
+  list: () => resolve(staffUsers),
+};
+
+export const integrationService = {
+  list: () => resolve(integrations),
 };

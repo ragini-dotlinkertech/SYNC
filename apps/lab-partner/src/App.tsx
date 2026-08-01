@@ -11,7 +11,8 @@ const queryClient = createQueryClient({
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      {/* react-router's basename must not have a trailing slash; Vite's BASE_URL always does. */}
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <AppRoutes />
       </BrowserRouter>
     </QueryClientProvider>

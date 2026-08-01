@@ -7,28 +7,18 @@ import { useAuthStore } from '../../store/authStore';
 
 export const OTPPage: React.FC = () => {
   const navigate = useNavigate();
-  const { verifyOtp, pendingEmail } = useAuthStore();
-  const [error, setError] = useState<string | undefined>(undefined);
+  const { verifyOtp, pendingEmail, error: storeError } = useAuthStore();
   const [isLoading, setIsLoading] = useState(false);
   const [resent, setResent] = useState(false);
   const [code, setCode] = useState('');
 
-  const handleComplete = async (value: string) => {
+  const handleVerify = async () => {
     setIsLoading(true);
-    setError(undefined);
-
-    const success = await verifyOtp(value);
+    const success = await verifyOtp(code);
     setIsLoading(false);
     if (success) {
       navigate('/dashboard');
-    } else {
-      setError('Invalid authentication code. Enter 123456 for demo.');
     }
-  };
-
-  const handleCodeChange = (value: string) => {
-    setCode(value);
-    if (value.length === 6) handleComplete(value);
   };
 
   const handleResend = () => {
@@ -46,19 +36,19 @@ export const OTPPage: React.FC = () => {
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Login
         </button>
 
-        <div className="w-12 h-12 rounded-xl bg-linear-to-br from-brand-500 to-brand-700 text-white font-bold flex items-center justify-center mx-auto shadow-sm shadow-brand-900/25">
+        <div className="w-12 h-12 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mx-auto">
           <ShieldCheck className="w-6 h-6" />
         </div>
 
         <div>
           <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-zinc-100">One-Time Password Verification</h2>
           <p className="text-xs text-zinc-500 mt-1">
-            We sent a 6-digit security passkey to <strong className="text-zinc-800 dark:text-zinc-200">{pendingEmail || 'e.oseibonsu@synkhealth.lab.gh'}</strong>
+            We sent a 6-digit security passkey to <strong className="text-zinc-800 dark:text-zinc-200">{pendingEmail || 'demo-lab@synkhealth.com'}</strong>
           </p>
         </div>
 
         <div className="py-2 flex flex-col items-center gap-2">
-          <InputOTP maxLength={6} value={code} onChange={handleCodeChange} aria-label="Verification code">
+          <InputOTP maxLength={6} value={code} onChange={setCode} aria-label="Verification code">
             <InputOTPGroup>
               <InputOTPSlot index={0} />
               <InputOTPSlot index={1} />
@@ -68,7 +58,8 @@ export const OTPPage: React.FC = () => {
               <InputOTPSlot index={5} />
             </InputOTPGroup>
           </InputOTP>
-          {error ? <span className="text-xs text-destructive">{error}</span> : null}
+          {storeError ? <span className="text-xs text-destructive">{storeError}</span> : null}
+          <span className="text-xs text-zinc-500">Demo OTP: 123456</span>
         </div>
 
         <div className="space-y-3">
@@ -89,9 +80,10 @@ export const OTPPage: React.FC = () => {
             size="lg"
             className="w-full"
             isLoading={isLoading}
-            onClick={() => handleComplete('123456')}
+            disabled={code.length < 6}
+            onClick={handleVerify}
           >
-            Verify & Enter Portal (Demo 123456)
+            Verify and continue
           </Button>
         </div>
       </div>

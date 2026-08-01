@@ -106,3 +106,79 @@ export interface ActivityItem {
   time: string;
   type: "member" | "order" | "payment" | "system";
 }
+
+export interface RefundRequest {
+  id: string;
+  orderId: string;
+  memberName: string;
+  amount: number;
+  reason: string;
+  status: "requested" | "approved" | "rejected" | "processed";
+  requestedAt: string;
+}
+
+export interface Payout {
+  id: string;
+  labPartner: string;
+  period: string;
+  amount: number;
+  status: "pending" | "paid";
+  payoutDate: string;
+}
+
+export interface LabTest {
+  code: string;
+  name: string;
+  category: string;
+  sampleType: string;
+  turnaround: string;
+  price: number;
+}
+
+export interface CollectionCentre {
+  id: string;
+  name: string;
+  city: string;
+  address: string;
+  hours: string;
+  labPartner: string;
+  status: "active" | "inactive";
+}
+
+export interface Dispute {
+  id: string;
+  memberName: string;
+  orderId: string;
+  category: "Billing" | "Service" | "Results" | "Refund";
+  status: "open" | "under_review" | "resolved" | "escalated";
+  raisedAt: string;
+}
+
+export interface AdminNotification {
+  id: string;
+  title: string;
+  body: string;
+  audience: "All members" | "Premium members" | "Lab partners" | "Internal team";
+  channel: "Push" | "Email" | "SMS";
+  sentAt: string;
+  status: "sent" | "scheduled" | "draft";
+}
+
+export type StaffRole = "admin" | "manager" | "support";
+
+export interface StaffUser {
+  id: string;
+  name: string;
+  email: string;
+  role: StaffRole;
+  status: "active" | "suspended" | "invited";
+  lastActive: string;
+}
+
+export interface Integration {
+  id: string;
+  name: string;
+  category: "Mobile Money" | "SMS" | "Email" | "Storage" | "Analytics";
+  description: string;
+  status: "not_connected" | "demo";
+}

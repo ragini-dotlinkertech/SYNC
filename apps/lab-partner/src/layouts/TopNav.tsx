@@ -39,6 +39,10 @@ export const TopNav: React.FC = () => {
     notifications: 'Notification Center',
     profile: 'Staff Profile & Credentials',
     settings: 'Portal Settings',
+    'samples-today': "Today's Samples",
+    schedule: 'Collection Schedule',
+    patients: 'Patients',
+    staff: 'Staff',
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -50,7 +54,7 @@ export const TopNav: React.FC = () => {
   };
 
   return (
-    <header className="h-16 bg-linear-to-r from-brand-50/80 via-white to-white dark:from-brand-950/30 dark:via-zinc-900 dark:to-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-20 flex-shrink-0">
+    <header className="h-16 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-20 flex-shrink-0">
       {/* Left Group: Mobile Menu Button + Breadcrumbs */}
       <div className="flex items-center gap-2 min-w-0 overflow-hidden">
         {/* Mobile Hamburger Drawer Trigger */}
@@ -154,10 +158,10 @@ export const TopNav: React.FC = () => {
 
         {/* Profile Menu */}
         <UserMenu
-          name={user?.fullName ?? 'Signed out'}
+          name={user?.displayName ?? 'Signed out'}
           subtitle={user?.email}
-          avatarFallback={user?.fullName.charAt(0) || 'E'}
-          avatarClassName="bg-linear-to-br from-brand-500 to-brand-700 text-white font-bold shadow-sm shadow-brand-900/20"
+          avatarFallback={user?.displayName.charAt(0) || 'E'}
+          avatarClassName="bg-brand-600 text-white font-bold"
           actions={[
             {
               key: 'profile',

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { hasAccess, type PlatformRole } from "@sync-platform/permissions";
+import { hasAccess } from "@sync-platform/permissions";
+import type { PlatformRole } from "@sync-platform/types";
 import { useAuthStore } from "@/store/auth";
 
 /** Route-level guard — hides the page (and bounces home) if the signed-in role isn't listed. */

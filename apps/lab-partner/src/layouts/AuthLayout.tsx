@@ -8,13 +8,10 @@ interface AuthLayoutProps {
 export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
     <div className="min-h-screen w-full flex bg-zinc-50 dark:bg-zinc-950">
-      {/* Left Brand Panel — ombre hero, hidden below lg */}
-      <div className="hidden lg:flex lg:w-[42%] xl:w-[38%] relative flex-col justify-between p-10 text-white overflow-hidden bg-linear-to-br from-brand-800 via-brand-700 to-brand-400">
-        <div className="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-brand-300/30 blur-3xl" aria-hidden />
-        <div className="absolute -bottom-28 -left-16 w-80 h-80 rounded-full bg-brand-950/50 blur-3xl" aria-hidden />
-
+      {/* Left Brand Panel — flat brand-colored panel, hidden below lg */}
+      <div className="hidden lg:flex lg:w-[42%] xl:w-[38%] relative flex-col justify-between p-10 text-white bg-brand-800">
         <div className="relative inline-flex bg-white rounded-lg px-3 py-2 shadow-sm w-fit">
-          <img src="/logo.png" alt="Synk Health" className="h-6 w-auto object-contain" />
+          <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Synk Health" className="h-6 w-auto object-contain" />
         </div>
 
         <div className="relative space-y-4">
@@ -34,8 +31,8 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
       </div>
 
       {/* Right Form Panel */}
-      <div className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <div className="w-full max-w-md">{children}</div>
+      <div className="min-w-0 flex-1 flex items-center justify-center p-4 sm:p-8">
+        <div className="min-w-0 w-full max-w-md">{children}</div>
       </div>
     </div>
   );

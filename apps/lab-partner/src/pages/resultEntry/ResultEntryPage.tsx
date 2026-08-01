@@ -294,6 +294,9 @@ export const ResultEntryPage: React.FC = () => {
                 <span className="text-[11px] text-zinc-400 block mt-0.5">Or click to browse from workstation</span>
                 <input type="file" accept=".pdf,image/*" onChange={handleFileUpload} className="hidden" />
               </label>
+              <p className="text-[10px] text-zinc-400 italic">
+                Demo mode — files are not uploaded to a server in this build.
+              </p>
 
               {/* Uploaded Documents List */}
               <div className="space-y-2">

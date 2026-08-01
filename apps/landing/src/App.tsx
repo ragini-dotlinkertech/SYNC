@@ -1,8 +1,16 @@
+import { BrowserRouter } from "react-router-dom";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { SEOProvider } from "@/lib/seo";
+import { AppRoutes } from "@/routes";
+
 export function App() {
   return (
-    <main style={{ fontFamily: "sans-serif", padding: "2rem" }}>
-      <h1>Synk Health — Landing</h1>
-      <p>Scaffold placeholder. Real landing page content lands in Phase 2.</p>
-    </main>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <SEOProvider>
+          <AppRoutes />
+        </SEOProvider>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }

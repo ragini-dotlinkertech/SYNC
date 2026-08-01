@@ -1,0 +1,11 @@
+/*
+ * Landing owns no color tokens of its own — everything comes from
+ * @sync-platform/theme (imported transitively via @sync-platform/ui/styles.css)
+ * so rebranding stays a single-package change across all three apps.
+ */
+@import "tailwindcss";
+@import "@sync-platform/ui/styles.css";
+
+@source "../../../../packages/ui/src";
+
+@custom-variant dark (&:is(.dark *));

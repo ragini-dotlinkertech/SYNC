@@ -92,8 +92,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Synk Health — Preventive Health Platform for Ghana" },
       { name: "twitter:description", content: "Synk Health is a personal health record, preventive diagnostics marketplace and longitudinal health passport for Ghana." },
-      { property: "og:image", content: "/logo.png" },
-      { name: "twitter:image", content: "/logo.png" },
+      { property: "og:image", content: `${import.meta.env.BASE_URL}logo.png` },
+      { name: "twitter:image", content: `${import.meta.env.BASE_URL}logo.png` },
     ],
     scripts: [
       {
@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.png`, type: "image/png" },
     ],
   }),
   shellComponent: RootShell,

@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/lab-partner/logo.png", "destination": "/logo.png" },
+    { "source": "/lab-partner/favicon.png", "destination": "/favicon.png" },
+    { "source": "/lab-partner/assets/:path*", "destination": "/assets/:path*" },
+    { "source": "/lab-partner/:path*", "destination": "/index.html" },
+    { "source": "/lab-partner", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

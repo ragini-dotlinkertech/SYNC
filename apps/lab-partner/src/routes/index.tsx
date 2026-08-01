@@ -8,6 +8,10 @@ import { ResetPasswordPage } from '../pages/auth/ResetPasswordPage';
 import { DashboardPage } from '../pages/dashboard/DashboardPage';
 import { OrdersPage } from '../pages/orders/OrdersPage';
 import { OrderDetailsPage } from '../pages/orderDetails/OrderDetailsPage';
+import { TodaysSamplesPage } from '../pages/todaysSamples/TodaysSamplesPage';
+import { CollectionSchedulePage } from '../pages/collectionSchedule/CollectionSchedulePage';
+import { PatientsPage } from '../pages/patients/PatientsPage';
+import { StaffPage } from '../pages/staff/StaffPage';
 import { ResultEntryPage } from '../pages/resultEntry/ResultEntryPage';
 import { ResultValidationPage } from '../pages/resultValidation/ResultValidationPage';
 import { ReportsPage } from '../pages/reports/ReportsPage';
@@ -48,6 +52,10 @@ export const AppRoutes: React.FC = () => {
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="orders" element={<OrdersPage />} />
         <Route path="order/:id" element={<OrderDetailsPage />} />
+        <Route path="samples-today" element={<TodaysSamplesPage />} />
+        <Route path="schedule" element={<CollectionSchedulePage />} />
+        <Route path="patients" element={<PatientsPage />} />
+        <Route path="staff" element={<StaffPage />} />
         <Route path="result-entry/:id" element={<ResultEntryPage />} />
         <Route
           path="validation"

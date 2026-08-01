@@ -125,9 +125,17 @@ export function SidebarNav({ collapsed, onToggle, onNavigate }: SidebarNavProps)
         className={cn("flex h-[72px] items-center gap-3 px-4", collapsed && "justify-center px-0")}
       >
         {!collapsed ? (
-          <img src="/logo.png" alt={APP_NAME} className="h-11 w-auto object-contain" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt={APP_NAME}
+            className="h-11 w-auto object-contain"
+          />
         ) : (
-          <img src="/logo.png" alt={APP_NAME} className="h-8 w-auto object-contain" />
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt={APP_NAME}
+            className="h-8 w-auto object-contain"
+          />
         )}
         {!collapsed ? (
           <Button

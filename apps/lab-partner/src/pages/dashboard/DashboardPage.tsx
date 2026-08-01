@@ -35,9 +35,9 @@ export const DashboardPage: React.FC = () => {
     <div className="space-y-6">
       {/* Critical Cases Warning Banner */}
       {MOCK_METRICS.criticalCases > 0 && (
-        <div className="p-4 bg-linear-to-r from-rose-50 to-orange-50/60 dark:from-rose-950/40 dark:to-rose-950/20 border border-rose-200 dark:border-rose-900 rounded-xl flex items-center justify-between gap-4 shadow-sm shadow-rose-900/5">
+        <div className="p-4 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-xl flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-linear-to-br from-rose-500 to-rose-700 flex items-center justify-center flex-shrink-0 shadow-sm shadow-rose-900/25">
+            <div className="w-10 h-10 rounded-xl bg-rose-600 flex items-center justify-center flex-shrink-0">
               <AlertOctagon className="w-5 h-5 text-white animate-pulse" />
             </div>
             <div>
@@ -99,7 +99,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-brand-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Assigned Today</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-brand-400 to-brand-700 flex items-center justify-center shadow-sm shadow-brand-900/20">
+            <span className="w-7 h-7 rounded-lg bg-brand-600 flex items-center justify-center">
               <ClipboardList className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -110,7 +110,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-amber-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Pending Sample</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-sm shadow-amber-900/20">
+            <span className="w-7 h-7 rounded-lg bg-amber-600 flex items-center justify-center">
               <TestTube2 className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -121,7 +121,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-blue-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Processing In-Lab</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-sm shadow-blue-900/20">
+            <span className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
               <Clock className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -132,7 +132,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-purple-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Results Ready</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-purple-400 to-purple-600 flex items-center justify-center shadow-sm shadow-purple-900/20">
+            <span className="w-7 h-7 rounded-lg bg-purple-600 flex items-center justify-center">
               <FileCheck2 className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -143,7 +143,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-rose-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Critical Cases</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-rose-400 to-rose-600 flex items-center justify-center shadow-sm shadow-rose-900/20">
+            <span className="w-7 h-7 rounded-lg bg-rose-600 flex items-center justify-center">
               <AlertOctagon className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -154,7 +154,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-brand-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Avg. Turnaround</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-teal-400 to-brand-700 flex items-center justify-center shadow-sm shadow-brand-900/20">
+            <span className="w-7 h-7 rounded-lg bg-teal-600 flex items-center justify-center">
               <TrendingUp className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -165,7 +165,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-indigo-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Pending Uploads</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-indigo-400 to-indigo-600 flex items-center justify-center shadow-sm shadow-indigo-900/20">
+            <span className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center">
               <Upload className="w-3.5 h-3.5 text-white" />
             </span>
           </div>
@@ -176,7 +176,7 @@ export const DashboardPage: React.FC = () => {
         <Card padding="sm" className="hover:border-emerald-300/70 hover:shadow-md transition-all">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[11px] font-semibold text-zinc-500">Dispatched Today</span>
-            <span className="w-7 h-7 rounded-lg bg-linear-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-sm shadow-emerald-900/20">
+            <span className="w-7 h-7 rounded-lg bg-emerald-600 flex items-center justify-center">
               <CheckCircle2 className="w-3.5 h-3.5 text-white" />
             </span>
           </div>

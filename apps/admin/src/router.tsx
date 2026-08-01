@@ -13,6 +13,9 @@ export const getRouter = () => {
     context: { queryClient },
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,
+    // Served at /admin behind the Landing gateway — see vite.config.ts's
+    // matching `router: { basepath: "/admin" }` on the tanstackStart plugin.
+    basepath: "/admin",
   });
 
   return router;

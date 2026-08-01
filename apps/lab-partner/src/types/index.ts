@@ -142,7 +142,7 @@ export interface OrderResultItem {
 
 export interface UserStaffProfile {
   id: string;
-  fullName: string;
+  displayName: string;
   email: string;
   phone: string;
   role: 'SENIOR_LAB_TECHNOLOGIST' | 'LAB_TECHNICIAN' | 'PATHOLOGIST' | 'SAMPLE_COLLECTOR';
@@ -177,4 +177,50 @@ export interface OperationalMetrics {
   avgTurnaroundMinutes: number;
   pendingUploads: number;
   completedToday: number;
+}
+
+export type SampleStatus = 'PENDING_COLLECTION' | 'COLLECTED' | 'IN_TRANSIT' | 'RECEIVED_AT_LAB';
+
+export interface TodaysSample {
+  id: string;
+  sampleId: string;
+  patientName: string;
+  memberId: string;
+  testOrPackage: string;
+  collectionTime: string;
+  status: SampleStatus;
+  collectionType: CollectionType;
+}
+
+export interface ScheduleEntry {
+  id: string;
+  timeSlot: string;
+  centre: string;
+  city: string;
+  assignedStaff: string;
+  patientCount: number;
+  notes?: string;
+}
+
+export interface PatientRecord {
+  id: string;
+  fullName: string;
+  memberId: string;
+  lastVisitDate: string;
+  testsOnFile: number;
+  phone: string;
+  email: string;
+  region: string;
+}
+
+export type StaffStatus = 'ACTIVE' | 'ON_LEAVE';
+
+export interface StaffMember {
+  id: string;
+  fullName: string;
+  role: UserStaffProfile['role'];
+  licenseNumber: string;
+  status: StaffStatus;
+  shift: string;
+  phone: string;
 }

@@ -24,6 +24,10 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
           specifiers: ["server-only"],
         },
       },
+      // Admin is served at /admin behind the Landing gateway (see
+      // apps/landing/middleware.ts) rather than at its own domain root.
+      router: { basepath: "/admin" },
+      client: { base: "/admin/" },
     }),
     viteReact(),
   ];

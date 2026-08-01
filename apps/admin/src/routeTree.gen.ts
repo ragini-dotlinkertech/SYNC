@@ -16,16 +16,28 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as OtpRouteImport } from './routes/otp'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AdminAnalyticsRouteImport } from './routes/_admin.analytics'
 import { Route as AdminAuditLogsRouteImport } from './routes/_admin.audit-logs'
+import { Route as AdminCollectionCentresRouteImport } from './routes/_admin.collection-centres'
+import { Route as AdminDisputesRouteImport } from './routes/_admin.disputes'
 import { Route as AdminHomeRouteImport } from './routes/_admin.home'
+import { Route as AdminIntegrationsRouteImport } from './routes/_admin.integrations'
 import { Route as AdminLabsRouteImport } from './routes/_admin.labs'
+import { Route as AdminNotificationsRouteImport } from './routes/_admin.notifications'
 import { Route as AdminPackagesRouteImport } from './routes/_admin.packages'
 import { Route as AdminPaymentsRouteImport } from './routes/_admin.payments'
+import { Route as AdminPayoutsRouteImport } from './routes/_admin.payouts'
+import { Route as AdminPricingRouteImport } from './routes/_admin.pricing'
+import { Route as AdminProfileRouteImport } from './routes/_admin.profile'
+import { Route as AdminRefundsRouteImport } from './routes/_admin.refunds'
 import { Route as AdminReportsRouteImport } from './routes/_admin.reports'
+import { Route as AdminRolesPermissionsRouteImport } from './routes/_admin.roles-permissions'
 import { Route as AdminSettingsRouteImport } from './routes/_admin.settings'
 import { Route as AdminSubscriptionsRouteImport } from './routes/_admin.subscriptions'
 import { Route as AdminSupportRouteImport } from './routes/_admin.support'
 import { Route as AdminSystemHealthRouteImport } from './routes/_admin.system-health'
+import { Route as AdminTestsRouteImport } from './routes/_admin.tests'
+import { Route as AdminUsersRouteImport } from './routes/_admin.users'
 import { Route as AdminMembersIndexRouteImport } from './routes/_admin.members.index'
 import { Route as AdminMembersMemberIdRouteImport } from './routes/_admin.members.$memberId'
 import { Route as AdminOrdersIndexRouteImport } from './routes/_admin.orders.index'
@@ -65,9 +77,24 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAnalyticsRoute = AdminAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAuditLogsRoute = AdminAuditLogsRouteImport.update({
   id: '/audit-logs',
   path: '/audit-logs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCollectionCentresRoute = AdminCollectionCentresRouteImport.update({
+  id: '/collection-centres',
+  path: '/collection-centres',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDisputesRoute = AdminDisputesRouteImport.update({
+  id: '/disputes',
+  path: '/disputes',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminHomeRoute = AdminHomeRouteImport.update({
@@ -75,9 +102,19 @@ const AdminHomeRoute = AdminHomeRouteImport.update({
   path: '/home',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminIntegrationsRoute = AdminIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLabsRoute = AdminLabsRouteImport.update({
   id: '/labs',
   path: '/labs',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminNotificationsRoute = AdminNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminPackagesRoute = AdminPackagesRouteImport.update({
@@ -90,9 +127,34 @@ const AdminPaymentsRoute = AdminPaymentsRouteImport.update({
   path: '/payments',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPayoutsRoute = AdminPayoutsRouteImport.update({
+  id: '/payouts',
+  path: '/payouts',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPricingRoute = AdminPricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRefundsRoute = AdminRefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminReportsRoute = AdminReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminRolesPermissionsRoute = AdminRolesPermissionsRouteImport.update({
+  id: '/roles-permissions',
+  path: '/roles-permissions',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
@@ -113,6 +175,16 @@ const AdminSupportRoute = AdminSupportRouteImport.update({
 const AdminSystemHealthRoute = AdminSystemHealthRouteImport.update({
   id: '/system-health',
   path: '/system-health',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTestsRoute = AdminTestsRouteImport.update({
+  id: '/tests',
+  path: '/tests',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminMembersIndexRoute = AdminMembersIndexRouteImport.update({
@@ -143,16 +215,28 @@ export interface FileRoutesByFullPath {
   '/otp': typeof OtpRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/analytics': typeof AdminAnalyticsRoute
   '/audit-logs': typeof AdminAuditLogsRoute
+  '/collection-centres': typeof AdminCollectionCentresRoute
+  '/disputes': typeof AdminDisputesRoute
   '/home': typeof AdminHomeRoute
+  '/integrations': typeof AdminIntegrationsRoute
   '/labs': typeof AdminLabsRoute
+  '/notifications': typeof AdminNotificationsRoute
   '/packages': typeof AdminPackagesRoute
   '/payments': typeof AdminPaymentsRoute
+  '/payouts': typeof AdminPayoutsRoute
+  '/pricing': typeof AdminPricingRoute
+  '/profile': typeof AdminProfileRoute
+  '/refunds': typeof AdminRefundsRoute
   '/reports': typeof AdminReportsRoute
+  '/roles-permissions': typeof AdminRolesPermissionsRoute
   '/settings': typeof AdminSettingsRoute
   '/subscriptions': typeof AdminSubscriptionsRoute
   '/support': typeof AdminSupportRoute
   '/system-health': typeof AdminSystemHealthRoute
+  '/tests': typeof AdminTestsRoute
+  '/users': typeof AdminUsersRoute
   '/members/$memberId': typeof AdminMembersMemberIdRoute
   '/orders/$orderId': typeof AdminOrdersOrderIdRoute
   '/members/': typeof AdminMembersIndexRoute
@@ -165,16 +249,28 @@ export interface FileRoutesByTo {
   '/otp': typeof OtpRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/analytics': typeof AdminAnalyticsRoute
   '/audit-logs': typeof AdminAuditLogsRoute
+  '/collection-centres': typeof AdminCollectionCentresRoute
+  '/disputes': typeof AdminDisputesRoute
   '/home': typeof AdminHomeRoute
+  '/integrations': typeof AdminIntegrationsRoute
   '/labs': typeof AdminLabsRoute
+  '/notifications': typeof AdminNotificationsRoute
   '/packages': typeof AdminPackagesRoute
   '/payments': typeof AdminPaymentsRoute
+  '/payouts': typeof AdminPayoutsRoute
+  '/pricing': typeof AdminPricingRoute
+  '/profile': typeof AdminProfileRoute
+  '/refunds': typeof AdminRefundsRoute
   '/reports': typeof AdminReportsRoute
+  '/roles-permissions': typeof AdminRolesPermissionsRoute
   '/settings': typeof AdminSettingsRoute
   '/subscriptions': typeof AdminSubscriptionsRoute
   '/support': typeof AdminSupportRoute
   '/system-health': typeof AdminSystemHealthRoute
+  '/tests': typeof AdminTestsRoute
+  '/users': typeof AdminUsersRoute
   '/members/$memberId': typeof AdminMembersMemberIdRoute
   '/orders/$orderId': typeof AdminOrdersOrderIdRoute
   '/members': typeof AdminMembersIndexRoute
@@ -189,16 +285,28 @@ export interface FileRoutesById {
   '/otp': typeof OtpRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_admin/analytics': typeof AdminAnalyticsRoute
   '/_admin/audit-logs': typeof AdminAuditLogsRoute
+  '/_admin/collection-centres': typeof AdminCollectionCentresRoute
+  '/_admin/disputes': typeof AdminDisputesRoute
   '/_admin/home': typeof AdminHomeRoute
+  '/_admin/integrations': typeof AdminIntegrationsRoute
   '/_admin/labs': typeof AdminLabsRoute
+  '/_admin/notifications': typeof AdminNotificationsRoute
   '/_admin/packages': typeof AdminPackagesRoute
   '/_admin/payments': typeof AdminPaymentsRoute
+  '/_admin/payouts': typeof AdminPayoutsRoute
+  '/_admin/pricing': typeof AdminPricingRoute
+  '/_admin/profile': typeof AdminProfileRoute
+  '/_admin/refunds': typeof AdminRefundsRoute
   '/_admin/reports': typeof AdminReportsRoute
+  '/_admin/roles-permissions': typeof AdminRolesPermissionsRoute
   '/_admin/settings': typeof AdminSettingsRoute
   '/_admin/subscriptions': typeof AdminSubscriptionsRoute
   '/_admin/support': typeof AdminSupportRoute
   '/_admin/system-health': typeof AdminSystemHealthRoute
+  '/_admin/tests': typeof AdminTestsRoute
+  '/_admin/users': typeof AdminUsersRoute
   '/_admin/members/$memberId': typeof AdminMembersMemberIdRoute
   '/_admin/orders/$orderId': typeof AdminOrdersOrderIdRoute
   '/_admin/members/': typeof AdminMembersIndexRoute
@@ -213,16 +321,28 @@ export interface FileRouteTypes {
     | '/otp'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/analytics'
     | '/audit-logs'
+    | '/collection-centres'
+    | '/disputes'
     | '/home'
+    | '/integrations'
     | '/labs'
+    | '/notifications'
     | '/packages'
     | '/payments'
+    | '/payouts'
+    | '/pricing'
+    | '/profile'
+    | '/refunds'
     | '/reports'
+    | '/roles-permissions'
     | '/settings'
     | '/subscriptions'
     | '/support'
     | '/system-health'
+    | '/tests'
+    | '/users'
     | '/members/$memberId'
     | '/orders/$orderId'
     | '/members/'
@@ -235,16 +355,28 @@ export interface FileRouteTypes {
     | '/otp'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/analytics'
     | '/audit-logs'
+    | '/collection-centres'
+    | '/disputes'
     | '/home'
+    | '/integrations'
     | '/labs'
+    | '/notifications'
     | '/packages'
     | '/payments'
+    | '/payouts'
+    | '/pricing'
+    | '/profile'
+    | '/refunds'
     | '/reports'
+    | '/roles-permissions'
     | '/settings'
     | '/subscriptions'
     | '/support'
     | '/system-health'
+    | '/tests'
+    | '/users'
     | '/members/$memberId'
     | '/orders/$orderId'
     | '/members'
@@ -258,16 +390,28 @@ export interface FileRouteTypes {
     | '/otp'
     | '/reset-password'
     | '/sitemap.xml'
+    | '/_admin/analytics'
     | '/_admin/audit-logs'
+    | '/_admin/collection-centres'
+    | '/_admin/disputes'
     | '/_admin/home'
+    | '/_admin/integrations'
     | '/_admin/labs'
+    | '/_admin/notifications'
     | '/_admin/packages'
     | '/_admin/payments'
+    | '/_admin/payouts'
+    | '/_admin/pricing'
+    | '/_admin/profile'
+    | '/_admin/refunds'
     | '/_admin/reports'
+    | '/_admin/roles-permissions'
     | '/_admin/settings'
     | '/_admin/subscriptions'
     | '/_admin/support'
     | '/_admin/system-health'
+    | '/_admin/tests'
+    | '/_admin/users'
     | '/_admin/members/$memberId'
     | '/_admin/orders/$orderId'
     | '/_admin/members/'
@@ -335,11 +479,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_admin/analytics': {
+      id: '/_admin/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AdminAnalyticsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/audit-logs': {
       id: '/_admin/audit-logs'
       path: '/audit-logs'
       fullPath: '/audit-logs'
       preLoaderRoute: typeof AdminAuditLogsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/collection-centres': {
+      id: '/_admin/collection-centres'
+      path: '/collection-centres'
+      fullPath: '/collection-centres'
+      preLoaderRoute: typeof AdminCollectionCentresRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/disputes': {
+      id: '/_admin/disputes'
+      path: '/disputes'
+      fullPath: '/disputes'
+      preLoaderRoute: typeof AdminDisputesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/home': {
@@ -349,11 +514,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminHomeRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/integrations': {
+      id: '/_admin/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AdminIntegrationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/labs': {
       id: '/_admin/labs'
       path: '/labs'
       fullPath: '/labs'
       preLoaderRoute: typeof AdminLabsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/notifications': {
+      id: '/_admin/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AdminNotificationsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/packages': {
@@ -370,11 +549,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPaymentsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/_admin/payouts': {
+      id: '/_admin/payouts'
+      path: '/payouts'
+      fullPath: '/payouts'
+      preLoaderRoute: typeof AdminPayoutsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/pricing': {
+      id: '/_admin/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof AdminPricingRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/profile': {
+      id: '/_admin/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/refunds': {
+      id: '/_admin/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof AdminRefundsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/_admin/reports': {
       id: '/_admin/reports'
       path: '/reports'
       fullPath: '/reports'
       preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/roles-permissions': {
+      id: '/_admin/roles-permissions'
+      path: '/roles-permissions'
+      fullPath: '/roles-permissions'
+      preLoaderRoute: typeof AdminRolesPermissionsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/settings': {
@@ -403,6 +617,20 @@ declare module '@tanstack/react-router' {
       path: '/system-health'
       fullPath: '/system-health'
       preLoaderRoute: typeof AdminSystemHealthRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/tests': {
+      id: '/_admin/tests'
+      path: '/tests'
+      fullPath: '/tests'
+      preLoaderRoute: typeof AdminTestsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/_admin/users': {
+      id: '/_admin/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRoute
     }
     '/_admin/members/': {
@@ -437,16 +665,28 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminAuditLogsRoute: typeof AdminAuditLogsRoute
+  AdminCollectionCentresRoute: typeof AdminCollectionCentresRoute
+  AdminDisputesRoute: typeof AdminDisputesRoute
   AdminHomeRoute: typeof AdminHomeRoute
+  AdminIntegrationsRoute: typeof AdminIntegrationsRoute
   AdminLabsRoute: typeof AdminLabsRoute
+  AdminNotificationsRoute: typeof AdminNotificationsRoute
   AdminPackagesRoute: typeof AdminPackagesRoute
   AdminPaymentsRoute: typeof AdminPaymentsRoute
+  AdminPayoutsRoute: typeof AdminPayoutsRoute
+  AdminPricingRoute: typeof AdminPricingRoute
+  AdminProfileRoute: typeof AdminProfileRoute
+  AdminRefundsRoute: typeof AdminRefundsRoute
   AdminReportsRoute: typeof AdminReportsRoute
+  AdminRolesPermissionsRoute: typeof AdminRolesPermissionsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminSubscriptionsRoute: typeof AdminSubscriptionsRoute
   AdminSupportRoute: typeof AdminSupportRoute
   AdminSystemHealthRoute: typeof AdminSystemHealthRoute
+  AdminTestsRoute: typeof AdminTestsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
   AdminMembersMemberIdRoute: typeof AdminMembersMemberIdRoute
   AdminOrdersOrderIdRoute: typeof AdminOrdersOrderIdRoute
   AdminMembersIndexRoute: typeof AdminMembersIndexRoute
@@ -454,16 +694,28 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminAuditLogsRoute: AdminAuditLogsRoute,
+  AdminCollectionCentresRoute: AdminCollectionCentresRoute,
+  AdminDisputesRoute: AdminDisputesRoute,
   AdminHomeRoute: AdminHomeRoute,
+  AdminIntegrationsRoute: AdminIntegrationsRoute,
   AdminLabsRoute: AdminLabsRoute,
+  AdminNotificationsRoute: AdminNotificationsRoute,
   AdminPackagesRoute: AdminPackagesRoute,
   AdminPaymentsRoute: AdminPaymentsRoute,
+  AdminPayoutsRoute: AdminPayoutsRoute,
+  AdminPricingRoute: AdminPricingRoute,
+  AdminProfileRoute: AdminProfileRoute,
+  AdminRefundsRoute: AdminRefundsRoute,
   AdminReportsRoute: AdminReportsRoute,
+  AdminRolesPermissionsRoute: AdminRolesPermissionsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminSubscriptionsRoute: AdminSubscriptionsRoute,
   AdminSupportRoute: AdminSupportRoute,
   AdminSystemHealthRoute: AdminSystemHealthRoute,
+  AdminTestsRoute: AdminTestsRoute,
+  AdminUsersRoute: AdminUsersRoute,
   AdminMembersMemberIdRoute: AdminMembersMemberIdRoute,
   AdminOrdersOrderIdRoute: AdminOrdersOrderIdRoute,
   AdminMembersIndexRoute: AdminMembersIndexRoute,

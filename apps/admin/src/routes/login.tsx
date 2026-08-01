@@ -6,9 +6,10 @@ import { toast } from "sonner";
 import { AuthLayout } from "@/components/layouts/AuthLayout";
 import { AppForm } from "@/components/forms/AppForm";
 import { TextField, CheckboxField } from "@/components/forms/fields";
-import { Button } from "@sync-platform/ui";
+import { Alert, AlertDescription, Button } from "@sync-platform/ui";
 import { GoogleLoginButton } from "@sync-platform/auth";
 import { useAuthStore } from "@/store/auth";
+import { ADMIN_DEMO_CREDENTIALS } from "@/constants/user";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -32,13 +33,15 @@ function LoginPage() {
   const navigate = useNavigate();
   const login = useAuthStore((s) => s.login);
   const loginWithGoogle = useAuthStore((s) => s.loginWithGoogle);
+  const error = useAuthStore((s) => s.error);
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: { email: "", password: "", remember: true },
   });
 
   const onSubmit = async (values: z.infer<typeof schema>) => {
-    await login(values.email);
+    const ok = await login(values.email, values.password);
+    if (!ok) return;
     toast.success("Verification code sent", {
       description: "Check your email for a 6-digit code.",
     });
@@ -49,6 +52,11 @@ function LoginPage() {
     await loginWithGoogle();
     toast.success("Signed in with Google");
     navigate({ to: "/home" });
+  };
+
+  const useAdminDemo = () => {
+    form.setValue("email", ADMIN_DEMO_CREDENTIALS.email, { shouldValidate: true });
+    form.setValue("password", ADMIN_DEMO_CREDENTIALS.password, { shouldValidate: true });
   };
 
   return (
@@ -87,6 +95,11 @@ function LoginPage() {
             Forgot password?
           </Link>
         </div>
+        {error ? (
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        ) : null}
         <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
           Continue
         </Button>
@@ -99,6 +112,32 @@ function LoginPage() {
       </div>
 
       <GoogleLoginButton className="w-full" onClick={onGoogleLogin} />
+
+      <div className="mt-8 rounded-lg border border-dashed border-border bg-muted/40 p-4">
+        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Demo Access
+        </p>
+        <div className="mt-3 space-y-1 text-sm">
+          <p className="font-medium">Admin Demo</p>
+          <p className="text-muted-foreground">
+            Email:{" "}
+            <span className="font-mono text-foreground">{ADMIN_DEMO_CREDENTIALS.email}</span>
+          </p>
+          <p className="text-muted-foreground">
+            Password:{" "}
+            <span className="font-mono text-foreground">{ADMIN_DEMO_CREDENTIALS.password}</span>
+          </p>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="mt-3 w-full"
+          onClick={useAdminDemo}
+        >
+          Use Admin Demo
+        </Button>
+      </div>
     </AuthLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Menu, Settings, User } from "lucide-react";
 import { Button, NotificationsMenu, UserMenu, ThemeToggle } from "@sync-platform/ui";
-import { PLATFORM_ROLE_LABELS } from "@sync-platform/permissions";
+import { PLATFORM_ROLE_LABELS } from "@sync-platform/config";
 import { useAuthStore } from "@/store/auth";
 import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
 import { useTheme } from "@/hooks/use-theme";
@@ -56,9 +56,9 @@ export function Topbar({ onOpenDrawer }: { onOpenDrawer: () => void }) {
         />
 
         <UserMenu
-          name={user?.name ?? "Signed out"}
+          name={user?.displayName ?? "Signed out"}
           subtitle={user ? `${user.email} · ${PLATFORM_ROLE_LABELS[user.role]}` : undefined}
-          avatarFallback={user ? initials(user.name) : "?"}
+          avatarFallback={user ? initials(user.displayName) : "?"}
           actions={[
             {
               key: "profile",

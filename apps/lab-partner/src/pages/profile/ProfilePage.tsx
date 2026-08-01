@@ -21,11 +21,11 @@ export const ProfilePage: React.FC = () => {
       <Card padding="lg">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 pb-6 border-b border-zinc-100 dark:border-zinc-800">
           <div className="w-16 h-16 rounded-2xl bg-teal-700 text-white font-extrabold text-2xl flex items-center justify-center shadow-md">
-            {user.fullName.charAt(0)}
+            {user.displayName.charAt(0)}
           </div>
           <div className="space-y-1 flex-1">
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{user.fullName}</h2>
+              <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{user.displayName}</h2>
               <Badge variant="success" icon={<CheckCircle2 className="w-3 h-3" />}>
                 AHPC Certified
               </Badge>
