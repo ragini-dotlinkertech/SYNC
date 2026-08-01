@@ -10,3 +10,22 @@
 
 @import "tw-animate-css";
 @import "@sync-platform/theme/tokens.css";
+
+/*
+ * Tailwind v4's Preflight resets <button> to `cursor: default` and leaves
+ * ad-hoc `role="button"` elements unstyled — every clickable control across
+ * all three apps (sidebar group toggles, dropdown/menu triggers, dialog
+ * close buttons, tabs, accordion triggers, etc.) should still show a pointer,
+ * whether or not it explicitly adds `cursor-pointer` itself.
+ */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
