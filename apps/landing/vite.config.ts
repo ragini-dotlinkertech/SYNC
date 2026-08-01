@@ -15,6 +15,7 @@ export default defineConfig({
   },
   server: {
     port: 3100,
+    strictPort: true,
     // Local-dev equivalent of the production gateway (apps/landing/middleware.ts):
     // Admin and Lab Partner keep running as their own dev servers on 8081/3000,
     // but the browser only ever talks to this origin (3100). Path preserved

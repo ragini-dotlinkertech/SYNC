@@ -71,7 +71,8 @@ export default defineConfig(async ({ command, mode }): Promise<UserConfig> => {
     },
     server: {
       host: "::",
-      port: 8080,
+      port: 8081,
+      strictPort: true,
     },
     plugins,
   };
