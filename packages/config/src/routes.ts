@@ -9,7 +9,7 @@
  * Local dev override: running three separate `vite dev` servers on different
  * ports has no gateway in front of it, so set VITE_ADMIN_URL /
  * VITE_LAB_PARTNER_URL in apps/landing/.env.local to the other apps' full
- * localhost URLs (e.g. http://localhost:8081, http://localhost:3000) to make
+ * localhost URLs (e.g. http://localhost:8081, http://localhost:3001) to make
  * cross-app links work locally. VITE_PLATFORM_URL only affects the canonical
  * SEO URL and defaults to the Landing dev port.
  */
@@ -22,7 +22,7 @@ export interface PortalUrls {
 const env = (typeof import.meta !== "undefined" ? (import.meta as { env?: Record<string, string> }).env : undefined) ?? {};
 
 export const PORTAL_URLS: PortalUrls = {
-  platform: env.VITE_PLATFORM_URL || "http://localhost:3100",
+  platform: env.VITE_PLATFORM_URL || "http://localhost:3000",
   admin: env.VITE_ADMIN_URL || "/admin",
   labPartner: env.VITE_LAB_PARTNER_URL || "/lab-partner",
 };
